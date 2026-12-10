@@ -1,0 +1,35 @@
+# Nightmare KR — builds an installable arm64 APK and publishes it as a release.
+# The build itself is ci/build-kr.sh (backend, QNN headers, QuickJS, Foxlet,
+# signing key, Gradle, release); this file only starts it, so the logic can be
+# fixed without editing this file again. Licence: CC BY-NC 4.0 — a
+# non-commercial Korean adaptation of AbrahamPaulJ/nightmare-mobile (see README).
+
+name: Build Nightmare KR APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      # Android identifies an app by its signature: the key made on the first
+      # run has to sign every later update, so it is kept in this cache.
+      - name: Keep the signing key
+        uses: actions/cache@v4
+        with:
+          path: .ci-keystore
+          key: nightmare-kr-keystore-v1
+
+      - name: Build the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/build-kr.sh
