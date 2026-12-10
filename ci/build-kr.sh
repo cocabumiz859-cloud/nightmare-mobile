@@ -44,16 +44,35 @@ KEYSTORE_PASS="nightmare-kr-ci"
 step() { printf '\n=== %s ===\n' "$*"; }
 
 # ---------------------------------------------------------------- JDK 17 ----
+# ⚠ NOT `java` from PATH: ubuntu-latest images now default to JDK 25, and
+# Kotlin 2.0.21's embedded JavaVersion parser cannot read "25.0.5.1" — the build
+# dies with `IllegalArgumentException: 25.0.5.1` before compiling anything.
 step "JDK 17"
-if [ -n "${JAVA_HOME_17_X86_64:-}" ] && [ -x "$JAVA_HOME_17_X86_64/bin/javac" ]; then
-    export JAVA_HOME="$JAVA_HOME_17_X86_64"          # preinstalled on the runner
-else
+export JAVA_HOME=""
+for cand in "${JAVA_HOME_17_X86_64:-}" \
+            /usr/lib/jvm/temurin-17-jdk-amd64 \
+            /usr/lib/jvm/java-17-openjdk-amd64 \
+            /usr/lib/jvm/msopenjdk-17-amd64 \
+            /usr/lib/jvm/temurin-17-jdk; do
+    if [ -n "$cand" ] && [ -x "$cand/bin/javac" ]; then JAVA_HOME="$cand"; break; fi
+done
+if [ -z "$JAVA_HOME" ]; then
     sudo apt-get update -qq
     sudo apt-get install -y -qq openjdk-17-jdk-headless
-    export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(which javac)")")")"
+    for cand in /usr/lib/jvm/java-17-openjdk-amd64 /usr/lib/jvm/temurin-17-jdk-amd64; do
+        if [ -x "$cand/bin/javac" ]; then JAVA_HOME="$cand"; break; fi
+    done
+fi
+if [ -z "$JAVA_HOME" ]; then
+    echo "::error::JDK 17 was not found and could not be installed."
+    exit 1
 fi
 export PATH="$JAVA_HOME/bin:$PATH"
 java -version 2>&1 | head -2
+case "$(java -version 2>&1 | head -1)" in
+    *'"17.'*) ;;
+    *) echo "::error::the selected JDK is not 17 ($JAVA_HOME); Kotlin 2.0.21 cannot run on it."; exit 1 ;;
+esac
 
 # -------------------------------------------------------- Android SDK ------
 step "Android SDK packages"
@@ -139,11 +158,13 @@ step "Gradle assembleRelease"
 # direct call is "Permission denied".
 chmod +x gradlew 2>/dev/null || true
 if [ -x gradlew ]; then GRADLE=./gradlew; else GRADLE="bash gradlew"; fi
-if $GRADLE --stacktrace assembleRelease; then
+# -Dorg.gradle.java.home: the daemon must be JDK 17 whatever the shell's java is.
+GRADLE_ARGS=(--stacktrace --no-daemon "-Dorg.gradle.java.home=$JAVA_HOME")
+if $GRADLE "${GRADLE_ARGS[@]}" assembleRelease; then
     echo "release build ok"
 else
     echo "::warning::assembleRelease failed; falling back to assembleDebug (debug key, no R8)."
-    $GRADLE --stacktrace assembleDebug
+    $GRADLE "${GRADLE_ARGS[@]}" assembleDebug
 fi
 
 APK="$(find app/build/outputs/apk/release app/build/outputs/apk/debug -name '*.apk' 2>/dev/null | sort | head -1 || true)"
