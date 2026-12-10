@@ -1,4 +1,25 @@
-# Nightmare Mobile
+# Nightmare KR (한국어판)
+
+> **이 저장소는 [AbrahamPaulJ/nightmare-mobile](https://github.com/AbrahamPaulJ/nightmare-mobile)의
+> 비상업적 한국어 개작(fork)입니다.** 원본은 CC BY-NC 4.0으로 배포되며, 이 개작도 같은 라이선스를 따릅니다.
+> 원본 저작자에게 감사드립니다.
+>
+> 원본과 다른 점:
+>
+> 1. **앱 ID 분리** — `applicationId`가 `com.abrah.nightmare`에서 `com.abrah.nightmare.kr`로 바뀌어
+>    영어판 Nightmare와 나란히 설치됩니다. 패키지 구조와 모델 폴더(`Download/Nightmare`)는 그대로라
+>    이미 받아 둔 모델을 함께 씁니다.
+> 2. **앱 이름** — `Nightmare KR`.
+> 3. **한국어 UI** — `app/src/main/res/values-ko/strings.xml`(UI 문자열 전체), 앱 내 언어 선택기와
+>    `res/xml/locales_config.xml`에 `ko` 추가. 라이선스 원문 문자열은 법적 정확성을 위해 영어 그대로 두었습니다.
+> 4. **APK 빌드** — `.github/workflows/build-kr.yml`이 GitHub Actions에서 백엔드·Foxlet·프리빌트 자산까지
+>    모두 빌드해 서명된 APK를 아티팩트와 릴리스에 올립니다.
+>
+> 코드 수정은 `applicationId`, `app_name`, 언어 목록, 한국어 문자열, 워크플로 추가뿐이며 나머지 동작은 원본과 같습니다.
+
+---
+
+# Nightmare Mobile (원본 프로젝트)
 
 **ComfyUI-style image and video generation on an Android phone, running on the Snapdragon NPU.**
 FLUX.2, Z-Image, Qwen Image, SDXL, Ideogram 4, Wan 2.2 video and 51 more models, as a node graph made for

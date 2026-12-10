@@ -36,7 +36,10 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.abrah.nightmare"
+        // ⭐ Nightmare KR: its own id, so it installs beside the original app.
+        // The package/namespace stays com.abrah.nightmare: only the id Android
+        // identifies the app by changes, and Download/Nightmare models stay shared.
+        applicationId = "com.abrah.nightmare.kr"
         // 31 to match DreamUI. The backend and QNN runtime set the real floor;
         // there is no reason to support anything the NPU path cannot run on.
         minSdk = 31
