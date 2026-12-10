@@ -132,11 +132,17 @@ if [ ! -f "$KEYSTORE_DIR/nightmare-kr.jks" ]; then
 else
     echo "::notice::Using the signing key from the cache."
 fi
-# app/build.gradle.kts reads ../.secrets/nightmare-keystore/keystore.properties
-# and resolves storeFile against the repo root, so this is an absolute path.
+# ⚠ app/build.gradle.kts does `rootProject.file("../.secrets/nightmare-keystore/" + storeFile)`
+# — it CONCATENATES, so storeFile has to be a bare file name and the key itself
+# has to sit in that folder. ⚠ An absolute storeFile produced
+# `.../nightmare-keystore/home/runner/work/.../nightmare-kr.jks` and
+# :app:validateSigningRelease failed. The cached copy stays in .ci-keystore
+# (inside the repo folder, which is what the cache step keeps) and is copied
+# beside the properties file here.
+cp -f "$KEYSTORE_DIR/nightmare-kr.jks" "$PROPS_DIR/nightmare-kr.jks"
 for dir in "$PROPS_DIR" "$KEYSTORE_DIR"; do
     cat > "$dir/keystore.properties" <<EOF
-storeFile=$KEYSTORE_DIR/nightmare-kr.jks
+storeFile=nightmare-kr.jks
 storePassword=$KEYSTORE_PASS
 keyAlias=nightmarekr
 keyPassword=$KEYSTORE_PASS
