@@ -179,7 +179,15 @@ Nightmare KR — 한국어판 빌드.
 
 원본: AbrahamPaulJ/nightmare-mobile (CC BY-NC 4.0). 이 빌드는 비상업적 한국어 개작입니다.
 EOF
-gh release create "$TAG" "$OUT" \
-    --title "Nightmare KR build ${GITHUB_RUN_NUMBER}" \
-    --notes-file release-notes.md
+publish() {
+    gh release create "$TAG" "$OUT" \
+        --title "Nightmare KR build ${GITHUB_RUN_NUMBER}" \
+        --notes-file release-notes.md
+}
+# One retry: a lost upload should not lose the whole build.
+if ! publish; then
+    echo "::warning::the release upload failed; trying once more"
+    sleep 10
+    publish
+fi
 echo "::notice::Release $TAG created with $OUT"
