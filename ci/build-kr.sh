@@ -134,11 +134,16 @@ done
 # ⭐ assembleRelease runs R8, as every release of the original app does; the
 # proguard rules keep the JNI entry points nmjs.c looks up by string.
 step "Gradle assembleRelease"
-if ./gradlew --stacktrace assembleRelease; then
+# ⚠ `bash gradlew`, not `./gradlew`: the wrapper is committed without the
+# executable bit (the upstream author builds on Windows), so on Linux the
+# direct call is "Permission denied".
+chmod +x gradlew 2>/dev/null || true
+if [ -x gradlew ]; then GRADLE=./gradlew; else GRADLE="bash gradlew"; fi
+if $GRADLE --stacktrace assembleRelease; then
     echo "release build ok"
 else
     echo "::warning::assembleRelease failed; falling back to assembleDebug (debug key, no R8)."
-    ./gradlew --stacktrace assembleDebug
+    $GRADLE --stacktrace assembleDebug
 fi
 
 APK="$(find app/build/outputs/apk/release app/build/outputs/apk/debug -name '*.apk' 2>/dev/null | sort | head -1 || true)"
