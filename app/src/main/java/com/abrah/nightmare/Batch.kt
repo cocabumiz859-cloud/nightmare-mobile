@@ -158,7 +158,14 @@ data class BatchSpec(val axes: List<BatchAxis> = emptyList()) {
  */
 object BatchValues {
 
-    const val MAX_VALUES = 64
+    /**
+     * ⚠⚠ The parser's own ceiling, and NOT the sweep's: a seed sweep of 300
+     * writes a 300-value list ([BatchParams.SEED_MAX_PER_AXIS]), and this used
+     * to be 64, so a long-but-legitimate list came back as "not a list or a
+     * range" (the drift the audit found, 2026-12-11). ⚠ It stays a ceiling at
+     * all because a range is one keystroke from a million iterations.
+     */
+    const val MAX_VALUES = 512
 
     fun parse(text: String): List<String> {
         val t = text.trim()

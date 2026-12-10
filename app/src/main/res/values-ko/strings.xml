@@ -783,12 +783,13 @@
     <string name="batch_nothing_to_sweep_values">훑을 것이 없습니다. 값을 확인하세요</string>
     <string name="batch_nothing_to_collect">모을 것이 없습니다. 이 그래프는 최종 그림을 만들지 않습니다</string>
     <string name="batch_two_endings">끝이 두 개입니다 (%1$s). 훑기에는 하나가 필요합니다</string>
+    <string name="batch_too_many_renders">한 번에 최대 %2$d장까지 훑을 수 있습니다. 지금 설정은 %1$d장입니다. 한 항목을 줄여 주세요</string>
     <string name="models_named_not_installed">%1$s이(가) 설치되어 있지 않습니다</string>
     <string name="models_named_incomplete">%1$s이(가) 불완전합니다: %2$s 없음</string>
     <string name="hint_fixed_family_shape">이 계열은 정해진 %1$s으로 렌더링하고 모양에 맞게 잘라냅니다. 다시 로드하지 않지만, 더 넓은 그림이 더 큰 그림은 아닙니다</string>
     <string name="knob_subseed">변주 시드</string>
     <string name="knob_subseed_strength">변주 강도</string>
-    <string name="hint_subseed">변주 강도만큼 섞이는 두 번째 시드: 같은 그림을 살짝 밀어 줍니다.</string>
+    <string name="hint_subseed">변주 강도만큼 섞이는 두 번째 시드: 같은 그림을 살짝 밀어 줍니다. 0이면 변주를 쓰지 않습니다.</string>
     <string name="hint_subseed_strength">변주 시드를 얼마나 섞을지: 0이면 시드만, 작은 값(0.05~0.3)은 그림을 유지하고 디테일을 바꾸며, 1이면 변주 시드만 씁니다.</string>
     <string name="hint_seed_picture">0 = 실행할 때마다 새 그림. 노드에 보이는 시드를 입력하면 그 그림을 다시 얻습니다.</string>
     <string name="hint_sampler">샘플러. 증류 모델은 보통 제작자가 공개한 것을 써야 합니다</string>

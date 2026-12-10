@@ -14,8 +14,13 @@
 >    `res/xml/locales_config.xml`에 `ko` 추가. 라이선스 원문 문자열은 법적 정확성을 위해 영어 그대로 두었습니다.
 > 4. **APK 빌드** — `.github/workflows/build-kr.yml`이 GitHub Actions에서 백엔드·Foxlet·프리빌트 자산까지
 >    모두 빌드해 서명된 APK를 아티팩트와 릴리스에 올립니다.
+> 5. **동작 패치 (2026-12-11)** — 시드 훑기 상한 10 → 300(한 번에 최대 500장),
+>    값 파서 상한 64 → 512, 시드 입력의 앞뒤 공백 처리, 정보 창에서 실제로 쓰이지 않은
+>    IP-Adapter·ControlNet 값 숨김, `Variation seed`가 0이면 변주를 끔(모든 그림이 시드 0 노이즈로
+>    수렴하던 문제), Hires fix/Enlarge가 플로우에 지정된 업스케일러를 우선 사용.
 >
-> 코드 수정은 `applicationId`, `app_name`, 언어 목록, 한국어 문자열, 워크플로 추가뿐이며 나머지 동작은 원본과 같습니다.
+> 코드 수정은 위 항목과 `applicationId`, `app_name`, 언어 목록, 한국어 문자열, 워크플로뿐이며 나머지 동작과
+> 기본값은 원본과 같습니다.
 
 ---
 

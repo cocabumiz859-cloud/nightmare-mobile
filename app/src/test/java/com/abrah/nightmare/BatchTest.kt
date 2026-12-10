@@ -182,6 +182,22 @@ class BatchTest {
         assertEquals(rolled.axes.first().values, used)
     }
 
+    /**
+     * ⭐⭐ **300 seeds parse, roll distinct, and keep the count** — the seed cap since 2026-12-11.
+     * ⚠ The count slider writes a 300-value comma list, so [BatchValues.MAX_VALUES] has to be past it.
+     */
+    @Test
+    fun threeHundredSeedsParseAndRoll() {
+        val spec = BatchSpec(listOf(BatchAxis("s", "seed", BatchValues.parse((1..300).joinToString(", ")))))
+        assertEquals(300, spec.runCount)
+        val v = spec.rollSeeds().axes.first().values
+        assertEquals(300, v.size)
+        assertEquals(300, v.toSet().size)
+        v.forEach { assertTrue(it, it.toLong() > 0) }
+        // ⚠ A 300-value range is just as readable as the list.
+        assertEquals(300, BatchValues.parse("1..300").size)
+    }
+
     /** ⚠ A sweep with no seed axis is untouched. */
     @Test
     fun aSweepWithoutSeedsIsUnchanged() {

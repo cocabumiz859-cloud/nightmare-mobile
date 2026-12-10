@@ -2096,7 +2096,7 @@ class SdSampler(
             negative = prompt.negative,
             steps = p["steps"]?.toIntOrNull() ?: 4,
             cfg = p["cfg"]?.toDoubleOrNull() ?: 1.0,
-            seed = p["seed"]?.toIntOrNull() ?: 0,
+            seed = seedValue(p["seed"]),
             width = w,
             height = h,
             imagePng = imagePng,
@@ -2150,7 +2150,7 @@ class SdSampler(
             negative = prompt.negative,
             steps = p["steps"]?.toIntOrNull() ?: 4,
             cfg = p["cfg"]?.toDoubleOrNull() ?: 1.0,
-            seed = p["seed"]?.toIntOrNull() ?: 0,
+            seed = seedValue(p["seed"]),
             width = w,
             height = h,
             imagePng = imagePng,
@@ -2494,7 +2494,7 @@ class SdSampler(
             negative = if (matte) "" else prompt.negative,
             steps = p["steps"]?.toIntOrNull() ?: 4,
             cfg = p["cfg"]?.toDoubleOrNull() ?: 1.0,
-            seed = p["seed"]?.toIntOrNull() ?: 0,
+            seed = seedValue(p["seed"]),
             width = rw,
             height = rh,
             imagePng = png,
@@ -2550,9 +2550,21 @@ class SdSampler(
      * — the same fractions the editor's checkerboard is drawn from.
      */
     /**
-     * ⭐⭐⭐ **Hires fix** ([HIRES], the user's call 2026-10-10): the render ×2 with the first installed
-     * upscaler, then Local Dream's UltraFix over it — the detail redrawn tile by tile at the larger
-     * size, with this node's prompt and the Steps / Denoise steps last set in the UltraFix dialog
+     * ⭐⭐ **The upscaler this node uses**: the one its flow names ([MediaOutputNode.UPSCALER]) when that one is
+     * installed, else the first installed. ⚠ Hires fix and Enlarge used `installedIds.firstOrNull()` outright, so
+     * a flow that had picked one was overruled and every picture went through the catalogue's first entry — the
+     * audit's P2, 2026-12-11. ⚠ A name that is not installed is not an error here: the node still renders, on the
+     * first installed one, exactly as before.
+     */
+    private fun upscalerFor(p: Map<String, String>): String? =
+        p[MediaOutputNode.UPSCALER]?.trim()?.takeIf { it.isNotEmpty() && it in UpscalerCatalog.installedIds }
+            ?: UpscalerCatalog.installedIds.firstOrNull()
+
+    /**
+     * ⭐⭐ **Hires fix** ([HIRES], the user's call 2026-10-10): the render ×2 with the upscaler this node
+     * names (else the first installed, [upscalerFor]), then Local Dream's UltraFix over it — the detail redrawn
+     * tile by tile at the larger size, with this node's prompt and the Steps / Denoise steps last set in the
+     * UltraFix dialog
      * ([UltraFix.load]). `/upscale` loads its weights per request and `/generate` with `ultrafix`
      * runs this model's own graph per tile — ⚠⚠ which must be the SQUARE native graph, the key
      * Results' UltraFix launches ([HarnessViewModel.ultrafixResult]). A render at a resolution
@@ -2566,7 +2578,7 @@ class SdSampler(
         val tile = UltraFix.tileFor(family) ?: return img
         // ⚠ Not `android`: a local of that name shadows the package (`upscaleTo` has the same note).
         val appCtx = ctx.android
-        val upscaler = UpscalerCatalog.installedIds.firstOrNull()
+        val upscaler = upscalerFor(p)
         if (upscaler == null) {
             ctx.dontCache(); ctx.warn(ctx.text(R.string.run_hires_no_upscaler, "Hires fix skipped: no upscaler installed. Download one in Models"))
             return img
@@ -2596,7 +2608,7 @@ class SdSampler(
             negative = prompt.negative,
             steps = u.steps,
             cfg = p["cfg"]?.toDoubleOrNull() ?: defaultSpec().cfg,
-            seed = p["seed"]?.toIntOrNull()?.takeIf { it != 0 } ?: kotlin.random.Random.nextInt(1, Int.MAX_VALUE),
+            seed = seedValue(p["seed"]).takeIf { it != 0 } ?: kotlin.random.Random.nextInt(1, Int.MAX_VALUE),
             denoise = UltraFix.strength(u.denoiseSteps, u.steps),
             tileSize = tile,
             scheduler = p["scheduler"]?.takeIf { it.isNotBlank() } ?: defaultSpec().scheduler,
@@ -2612,8 +2624,9 @@ class SdSampler(
     }
 
     /**
-     * ⭐⭐ **Enlarge ×2** ([ENLARGE]): the finished render through the first installed upscaler —
-     * the hires fix's first half, with no redraw, so it works on EVERY family (a DiT has no UltraFix).
+     * ⭐⭐ **Enlarge ×2** ([ENLARGE]): the finished render through this node's upscaler ([upscalerFor], else
+     * the first installed) — the hires fix's first half, with no redraw, so it works on EVERY family
+     * (a DiT has no UltraFix).
      * Asked for 2026-10-11: Z-Image text to image, enlarged, then an inpaint fixing the faces —
      * "Only masked" renders the crop at the model's size, so the bigger the source, the more
      * detail the face gets back. ⚠ Every way it does not happen keeps the render and WARNS, as
@@ -2621,8 +2634,9 @@ class SdSampler(
      * (backend 008), so no relaunch.
      */
     private suspend fun enlarge(ctx: NodeCtx, node: Node, img: Value.Image): Value.Image {
-        if (hasHires || !effectiveParams(node)[ENLARGE].equals("true", ignoreCase = true)) return img
-        val upscaler = UpscalerCatalog.installedIds.firstOrNull()
+        val p = effectiveParams(node)
+        if (hasHires || !p[ENLARGE].equals("true", ignoreCase = true)) return img
+        val upscaler = upscalerFor(p)
         if (upscaler == null) {
             ctx.dontCache(); ctx.warn(ctx.text(R.string.run_enlarge_no_upscaler, "Not enlarged: no upscaler installed. Download one in Models"))
             return img
@@ -2688,10 +2702,23 @@ class SdSampler(
         is Ops.Result.Err -> throw OpFailure("vae_encode", r.code, r.body)
     }
 
+    /**
+     * ⭐⭐ **A seed, read the ONE way: trimmed, then an Int.** ⚠ `p["seed"]?.toIntOrNull() ?: 0` turned a
+     * value like `" 123 "` — a seed someone pasted — into null, and the `?: 0` then meant "roll a new
+     * one": the picture changed on every Run and the card named a seed that was not the one used.
+     * ⚠ A value outside Int range still reads as 0 (there is no such seed), but a trimmed one is now
+     * the seed it says.
+     */
+    private fun seedValue(raw: String?): Int = raw?.trim()?.toIntOrNull() ?: 0
+
     /** ⭐ The node's variation seed, or null when its strength is 0 (the plain seed, bit for bit). */
     private fun variationOf(p: Map<String, String>): Ops.Variation? {
-        val strength = p[SUBSEED_STRENGTH]?.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
-        return Ops.Variation(p[SUBSEED]?.toIntOrNull() ?: 0, strength.coerceAtMost(1.0))
+        val strength = p[SUBSEED_STRENGTH]?.trim()?.toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
+        // ⚠⚠ **A variation seed of 0 is not "the noise of seed 0"** — the engine seeds its generator with it
+        // (`Pipeline.hpp`), so a strength with no seed pulls EVERY picture toward one fixed noise, and at 1.0
+        // makes the main seed irrelevant. A1111 reads 0 as off; so does this now. ⚠ Off, never toward 0.
+        val sub = seedValue(p[SUBSEED]).takeIf { it > 0 } ?: return null
+        return Ops.Variation(sub, strength.coerceAtMost(1.0))
     }
 
     private suspend fun sample(
@@ -2709,7 +2736,7 @@ class SdSampler(
         val r = ctx.host.sample(
             steps = p["steps"]?.toIntOrNull() ?: 20,
             cfg = p["cfg"]?.toDoubleOrNull() ?: 7.5,
-            seed = p["seed"]?.toIntOrNull() ?: 0,
+            seed = seedValue(p["seed"]),
             width = w,
             height = h,
             latentHandle = latent,

@@ -137,7 +137,8 @@ class BatchParamsTest {
     }
 
     /**
-     * ⭐⭐ **A seed sweep is a RANGE of real seeds**, 1..10 in whole numbers.
+     * ⭐⭐ **A seed sweep is a RANGE of real seeds**, 1..300 in whole numbers (the cap was ten until
+     * 2026-12-11: the user asked for three hundred).
      *
      * ⚠⚠ It was briefly a "count" of placeholder zeros that `runRolled` turned
      * into fresh random seeds. That ran, but every card was labelled "seed 0",
@@ -150,10 +151,38 @@ class BatchParamsTest {
         assertTrue(BatchParams.isRange("seed"))
         val sweep = BatchParams.sweepFor("seed", null, null, true)
         assertEquals(1.0, sweep.min, 1e-9)
-        assertEquals(10.0, sweep.max, 1e-9)
+        assertEquals(BatchParams.SEED_MAX_PER_AXIS.toDouble(), sweep.max, 1e-9)
         assertEquals(1.0, sweep.step, 1e-9)
         assertTrue(sweep.int)
         assertEquals(listOf("1", "2", "3"), BatchParams.valuesOf("seed", "1..3"))
+    }
+
+    /**
+     * ⭐⭐ **300 seeds is one sweep; 301 is refused** (the user's ask, 2026-12-11), and the other knobs keep
+     * their ten. ⚠ The 300-value list the count slider writes has to come back whole — it is a comma list,
+     * and [BatchValues.MAX_VALUES] used to cut it at 64.
+     */
+    @Test
+    fun threeHundredSeedsAreOneSweep() {
+        assertEquals(300, BatchParams.SEED_MAX_PER_AXIS)
+        assertEquals(300, BatchParams.valuesOf("seed", "1..300").size)
+        assertEquals(300, BatchParams.valuesOf("seed", (1..300).joinToString(", ")).size)
+        assertNull(BatchParams.refusalFor("seed", "1..300", alreadyArmed = 0))
+        assertNull(BatchParams.refusalFor("seed", (1..300).joinToString(", "), alreadyArmed = 0))
+        assertNotNull(BatchParams.refusalFor("seed", "1..301", alreadyArmed = 0))
+        // ⚠ The cap is the KNOB's, not a global 300: cfg still stops at ten.
+        assertNotNull(BatchParams.refusalFor("cfg", "1..11", alreadyArmed = 0))
+        assertNotNull(BatchParams.refusalFor("steps", "1..11", alreadyArmed = 0))
+        assertNotNull(BatchParams.refusalFor("prompt", (1..11).joinToString("\n") { "p$it" }, alreadyArmed = 0))
+    }
+
+    /** ⚠ The whole sweep's ceiling leaves room for 300 seeds alone, and the run refuses past it with the count. */
+    @Test
+    fun theWholeSweepHasItsOwnCeiling() {
+        assertTrue(BatchParams.MAX_TOTAL_RENDERS >= BatchParams.SEED_MAX_PER_AXIS)
+        val g = armed("seed" to "1..300")
+        assertEquals(300, BatchParams.runCount(g))
+        assertTrue(BatchParams.runCount(g) <= BatchParams.MAX_TOTAL_RENDERS)
     }
 
     /**

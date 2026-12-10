@@ -24,19 +24,42 @@ object BatchParams {
     const val PREFIX = "batch:"
 
     /**
-     * ⚠⚠ Ten per axis, and it is a hard cap rather than advice. At the measured
-     * ~11.5 s sample, ten is two minutes; the grid below is what makes that
-     * matter.
+     * ⚠⚠ Ten per axis for the RANGE knobs (steps, cfg, denoise) and for a
+     * prompt list, and it is a hard cap rather than advice: a sweep's numbers
+     * are a magnitude someone is choosing, and ten is where "try a few" stops.
+     * ⭐⭐ The SEED is a COUNT instead and has its own ceiling
+     * ([SEED_MAX_PER_AXIS]): the user's ask of 2026-12-11 was "why is this ten",
+     * and ten seeds is ten pictures.
      */
     const val MAX_PER_AXIS = 10
 
     /**
-     * ⚠⚠ TWO axes, so a grid is at most 10x10 = 100 renders — about 20 minutes
-     * and ~150 MB of kept results. That is the user's chosen ceiling and it is
-     * deliberately shown as an estimate before anything starts, not enforced
-     * downward: the person spending the time gets to see the number.
+     * ⭐⭐ **How many seeds one sweep may hold: 300** (the user's call,
+     * 2026-12-11 — it was ten, which is the cap he hit).
+     *
+     * ⚠ A seed is swept by COUNT ([isCount]) and replaced by that many random
+     * seeds when the sweep starts, so this number IS the number of pictures;
+     * the whole sweep's ceiling is [MAX_TOTAL_RENDERS].
+     */
+    const val SEED_MAX_PER_AXIS = 300
+
+    /**
+     * ⚠⚠ TWO axes, so a grid is a product — and with a seed axis of up to 300
+     * it is [MAX_TOTAL_RENDERS] that keeps the product sane.
      */
     const val MAX_AXES = 2
+
+    /**
+     * ⚠⚠ **The whole sweep's ceiling, whatever the axes multiply to: 500
+     * renders.** 300 seeds alone is one sweep (the reason the seed cap exists);
+     * 300 seeds × 10 cfgs is 3000, which at the measured ~49 s a 1024² render
+     * is two days on a tablet, so that is refused with the number rather than
+     * started. Enforced where a sweep starts (`HarnessViewModel.runBatch`).
+     */
+    const val MAX_TOTAL_RENDERS = 500
+
+    /** ⭐ The cap for one axis: the seed's own 300, ten for every other knob. */
+    fun maxPerAxis(param: String): Int = if (param == SEED) SEED_MAX_PER_AXIS else MAX_PER_AXIS
 
     /**
      * ⭐ The params a sweep may vary today.
@@ -90,12 +113,12 @@ object BatchParams {
             // ⚠ 0.05 across 0..1: twentieths. Finer than that is below what a
             // denoise visibly changes, and 0..1 by 0.01 is 101 renders.
             "denoise" -> Sweep(0.0, 1.0, 0.05, false)
-            // ⚠⚠ **1..10 is a COUNT here, not the seeds themselves.** A seed
+            // ⚠⚠ **1..300 is a COUNT here, not the seeds themselves.** A seed
             // has no magnitude, so the slider's numbers never meant anything;
             // what the user is choosing is HOW MANY. [BatchSpec.rollSeeds]
-            // replaces these ten values with ten random seeds when the sweep
-            // starts, so a second sweep is not the same ten pictures.
-            SEED -> Sweep(1.0, 10.0, 1.0, true)
+            // replaces these values with that many random seeds when the sweep
+            // starts, so a second sweep is not the same pictures.
+            SEED -> Sweep(1.0, SEED_MAX_PER_AXIS.toDouble(), 1.0, true)
             else -> {
                 val lo = widgetMin ?: 0.0
                 val hi = widgetMax ?: 1.0
@@ -154,9 +177,18 @@ object BatchParams {
         if (!isList(param)) values
         else values.mapIndexed { i, v -> "${i + 1}. " + if (v.length > PROMPT_BRIEF) v.take(PROMPT_BRIEF).trimEnd() + "…" else v }
 
-    /** ⭐ [shown], joined for one readout: a line each for prompts (a prompt has commas of its own), else commas. */
-    fun joined(param: String, values: List<String>): String =
-        shown(param, values).joinToString(if (isList(param)) "\n" else ", ")
+    /** ⭐ [shown], joined for one readout: a line each for prompts (a prompt has commas of its own), else commas.
+     *  ⚠ Capped at [JOINED_SHOWN]: a 300-seed sweep would otherwise write 300 placeholder numbers into one inspector
+     *  row, and the count beside it ("Batching 300 values") already says how many. */
+    fun joined(param: String, values: List<String>): String {
+        val sv = shown(param, values)
+        val head = sv.take(JOINED_SHOWN)
+        val text = head.joinToString(if (isList(param)) "\n" else ", ")
+        return if (sv.size > head.size) "$text…" else text
+    }
+
+    /** ⚠ How many values a one-line readout spells out before it says "…" instead. */
+    const val JOINED_SHOWN = 8
 
     /** A non-range spec's values: lines for a [isList] knob, else a comma list. */
     private fun split(param: String, spec: String): List<String> =
@@ -193,10 +225,10 @@ object BatchParams {
      */
     fun valuesOf(param: String, spec: String): List<String> {
         val out = if (isRange(param)) BatchValues.parse(spec) else split(param, spec)
-        // ⚠ Outside [MIN_PER_AXIS]..[MAX_PER_AXIS] is "not a sweep", not a
+        // ⚠ Outside [MIN_PER_AXIS]..[maxPerAxis] is "not a sweep", not a
         // clamped one: silently running two when nine were asked for is worse
         // than refusing and saying why.
-        return if (out.size !in MIN_PER_AXIS..MAX_PER_AXIS) emptyList() else out
+        return if (out.size !in MIN_PER_AXIS..maxPerAxis(param)) emptyList() else out
     }
 
     /**
@@ -219,8 +251,8 @@ object BatchParams {
                 "not a list or a range. Try 1, 2, 3 or 1..20 by 2"
             values.size == 1 -> "one value is not a sweep. Pick at least $MIN_PER_AXIS"
             values.isEmpty() -> "pick at least $MIN_PER_AXIS"
-            values.size > MAX_PER_AXIS ->
-                "${values.size} values. At most $MAX_PER_AXIS per knob" +
+            values.size > maxPerAxis(param) ->
+                "${values.size} values. At most ${maxPerAxis(param)} per knob" +
                     (if (isRange(param)) ", so widen the step" else "")
             alreadyArmed >= MAX_AXES ->
                 "$MAX_AXES knobs can be swept at once. Release one first"

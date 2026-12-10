@@ -763,12 +763,13 @@
     <string name="batch_nothing_to_sweep_values">нечего перебирать: проверьте значения</string>
     <string name="batch_nothing_to_collect">нечего собирать: граф не создаёт финального изображения</string>
     <string name="batch_two_endings">два выхода (%1$s): для перебора нужен один</string>
+    <string name="batch_too_many_renders">за один проход можно не больше %2$d кадров, а выбрано %1$d. Уменьшите один из параметров</string>
     <string name="models_named_not_installed">%1$s не установлена</string>
     <string name="models_named_incomplete">%1$s установлена не полностью: отсутствует %2$s</string>
     <string name="hint_fixed_family_shape">это семейство рендерит фиксированный размер %1$s и обрезает до выбранной формы: перезагрузка не нужна, но более широкое изображение не становится больше</string>
     <string name="knob_subseed">Зерно вариации</string>
     <string name="knob_subseed_strength">Сила вариации</string>
-    <string name="hint_subseed">Второе зерно, подмешанное с силой вариации: та же картинка, слегка изменённая.</string>
+    <string name="hint_subseed">Второе зерно, подмешанное с силой вариации: та же картинка, слегка изменённая. 0 — без вариации.</string>
     <string name="hint_subseed_strength">Доля зерна вариации: 0 только основное зерно, малые значения (0,05–0,3) сохраняют картинку и меняют детали, 1 только зерно вариации.</string>
     <string name="hint_seed_picture">0 = новое изображение при каждом запуске. Введите зерно с узла, чтобы вернуть это изображение.</string>
     <string name="hint_sampler">сэмплер; дистиллированной модели обычно нужен опубликованный её автором</string>

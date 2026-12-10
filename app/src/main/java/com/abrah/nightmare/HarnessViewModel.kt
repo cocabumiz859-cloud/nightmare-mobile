@@ -8679,6 +8679,25 @@ class HarnessViewModel(app: Application) : AndroidViewModel(app) {
             if (s.inputs["reference"] == null) addAll(
                 listOf(SdSampler.REF_X, SdSampler.REF_Y, SdSampler.REF_W, SdSampler.REF_H, SdSampler.REF_MAX),
             )
+            // ⚠⚠⚠ **A Swap node's IP-Adapter defaults are `plus` and `0.6`, so a plain Text to image listed them and
+            // read as "this picture had a reference".** Nothing was read without a picture: the run cuts the wire, the
+            // pick or the adapter itself (`SdSampler.swapInputs`). Reported with the ⓘ screen, 2026-12-11 (audit P6).
+            val ipPicture = s.inputs["reference"] != null || !p[SdSampler.IP_IMAGE].isNullOrBlank()
+            if (p[SdSampler.IP_ADAPTER].orEmpty().ifBlank { IpAdapter.PLUS } == IpAdapter.NONE || !ipPicture) {
+                addAll(listOf(SdSampler.IP_ADAPTER, SdSampler.IP_SCALE, SdSampler.IP_IMAGE))
+            }
+            // ⚠ The same for ControlNet: `none` reads none of it, and a type with no picture to hint from (no wired
+            // `control`, none picked, no base photo) did nothing either — the run falls back to the photo, and there
+            // is none. One row of "ControlNet: canny" on a picture it never touched is the same lie.
+            val controlOn = p[SdSampler.CONTROLNET].orEmpty().ifBlank { SwapInputs.NONE } != SwapInputs.NONE
+            val controlPicture = s.inputs[SdSampler.CONTROL] != null ||
+                !p[SdSampler.CONTROL_IMAGE].isNullOrBlank() || s.inputs["image"] != null
+            if (!controlOn || !controlPicture) addAll(
+                listOf(
+                    SdSampler.CONTROLNET, SdSampler.CONTROL_STRENGTH, SdSampler.CONTROL_IMAGE,
+                    SdSampler.CTL_X, SdSampler.CTL_Y, SdSampler.CTL_W, SdSampler.CTL_H,
+                ),
+            )
         }
         val skip = setOf("x", "y", "w", "h", CropNode.LOCKED) + unwired
         for (w in type?.widgets.orEmpty()) {
@@ -10028,6 +10047,14 @@ class HarnessViewModel(app: Application) : AndroidViewModel(app) {
         val combos = rolled.expand()
         if (combos.isEmpty()) {
             runError = text(R.string.batch_nothing_to_sweep_values)
+            return@run
+        }
+        // ⚠⚠ **The whole sweep's ceiling** ([BatchParams.MAX_TOTAL_RENDERS]), refused BEFORE anything starts:
+        // 300 seeds alone is one sweep, 300 seeds × 10 cfgs is 3000 renders and two days on a tablet. The
+        // number in the message is the one to act on — lower one knob.
+        if (combos.size > BatchParams.MAX_TOTAL_RENDERS) {
+            runError = text(R.string.batch_too_many_renders, combos.size, BatchParams.MAX_TOTAL_RENDERS)
+            say("batch: $runError", bad = true)
             return@run
         }
         if (!modelsPresentOrAsk()) return@run

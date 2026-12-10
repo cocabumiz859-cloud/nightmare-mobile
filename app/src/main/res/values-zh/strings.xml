@@ -748,12 +748,13 @@
     <string name="batch_nothing_to_sweep_values">没有可扫描的内容，请检查取值</string>
     <string name="batch_nothing_to_collect">没有可收集的内容，此图不会生成最终图片</string>
     <string name="batch_two_endings">存在两个结尾（%1$s），扫描只能有一个</string>
+    <string name="batch_too_many_renders">一次扫描最多 %2$d 张，当前是 %1$d 张，请减少其中一个参数</string>
     <string name="models_named_not_installed">尚未安装 %1$s</string>
     <string name="models_named_incomplete">%1$s 不完整：缺少 %2$s</string>
     <string name="hint_fixed_family_shape">此系列以固定的 %1$s 渲染并裁剪为所选形状，无需重新加载，但更宽的图片并不代表更大的图片</string>
     <string name="knob_subseed">变化种子</string>
     <string name="knob_subseed_strength">变化强度</string>
-    <string name="hint_subseed">第二个种子，按变化强度混入：同一张图片，略作改变。</string>
+    <string name="hint_subseed">第二个种子，按变化强度混入：同一张图片，略作改变。0 表示不使用变化。</string>
     <string name="hint_subseed_strength">变化种子的比例：0 只用主种子，小值（0.05 到 0.3）保留画面、改变细节，1 只用变化种子。</string>
     <string name="hint_seed_picture">0 = 每次运行生成新图片。输入节点上显示的种子可再次生成该图片。</string>
     <string name="hint_sampler">采样器；蒸馏模型通常需要作者发布时指定的采样器</string>

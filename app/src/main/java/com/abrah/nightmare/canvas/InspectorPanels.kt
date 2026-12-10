@@ -1041,15 +1041,17 @@ internal fun BatchDialog(
         mutableStateOf(stored.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet())
     }
     // ⭐ The SEED is swept by COUNT ([com.abrah.nightmare.BatchParams.isCount]): one "how many" slider. ⚠ From/to
-    // sliders over 1..10 read as seeds 1, 2, 3, while `rollSeeds` swaps them for random ones at the start.
+    // sliders over 1..300 read as seeds 1, 2, 3, while `rollSeeds` swaps them for random ones at the start.
     val isCount = com.abrah.nightmare.BatchParams.isCount(widget.name)
+    // ⭐⭐ The knob's own ceiling: 300 for a seed, ten for everything else ([com.abrah.nightmare.BatchParams.maxPerAxis]).
+    val cap = com.abrah.nightmare.BatchParams.maxPerAxis(widget.name)
     // ⭐ A PROMPT batch (#137): whole prompts, one per line, the node's own prompt as the first when nothing is armed.
     val isList = com.abrah.nightmare.BatchParams.isList(widget.name)
     var listText by remember {
         mutableStateOf(stored.ifBlank { node.params[widget.name].orEmpty().lines().joinToString(" ").trim() })
     }
     var count by remember {
-        mutableStateOf(parsed.size.takeIf { it >= com.abrah.nightmare.BatchParams.MIN_PER_AXIS } ?: 4)
+        mutableStateOf(parsed.size.takeIf { it >= com.abrah.nightmare.BatchParams.MIN_PER_AXIS }?.coerceAtMost(cap) ?: 4)
     }
 
     // ⚠⚠ Everything below is DERIVED from the sliders — no second source of
@@ -1070,8 +1072,7 @@ internal fun BatchDialog(
         val span0 = (to - from).coerceAtLeast(0f)
         // Coarsen while the count is over the ceiling.
         while (m < maxMult &&
-            (span0 / (sweep.step * m).toFloat()).toInt() + 1 >
-            com.abrah.nightmare.BatchParams.MAX_PER_AXIS
+            (span0 / (sweep.step * m).toFloat()).toInt() + 1 > cap
         ) m++
         // …then fine down while the count is under the floor.
         while (m > 1 &&
@@ -1152,11 +1153,13 @@ internal fun BatchDialog(
                             value = count.toFloat(),
                             onValueChange = {
                                 count = it.roundToInt().coerceIn(
-                                    com.abrah.nightmare.BatchParams.MIN_PER_AXIS, com.abrah.nightmare.BatchParams.MAX_PER_AXIS,
+                                    com.abrah.nightmare.BatchParams.MIN_PER_AXIS, cap,
                                 )
                             },
-                            valueRange = com.abrah.nightmare.BatchParams.MIN_PER_AXIS.toFloat()..com.abrah.nightmare.BatchParams.MAX_PER_AXIS.toFloat(),
-                            steps = com.abrah.nightmare.BatchParams.MAX_PER_AXIS - com.abrah.nightmare.BatchParams.MIN_PER_AXIS - 1,
+                            valueRange = com.abrah.nightmare.BatchParams.MIN_PER_AXIS.toFloat()..cap.toFloat(),
+                            // ⚠ A tick per seed would be 298 ticks on a phone: the counts are whole numbers either
+                            // way, because the value is rounded here rather than snapped by the slider.
+                            steps = if (cap > 30) 0 else cap - com.abrah.nightmare.BatchParams.MIN_PER_AXIS - 1,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
