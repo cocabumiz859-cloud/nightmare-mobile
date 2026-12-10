@@ -148,7 +148,7 @@
     <string name="mask_tap_hint">개체를 눌러 선택하세요. 다시 누르면 더 선택되고, 한 번 더 누르면 해제됩니다.</string>
     <string name="tools">도구</string>
     <string name="tools_note">휴대폰 CPU에서 도는 작은 도우미들입니다. 플로우에 연결해 쓰세요.</string>
-    <string name="segmenter_about">인페인트 마스크에서 개체를 눌러 선택합니다. 마스크 편집기에서 "탭으로 선택"을 켜세요.</string>
+    <string name="segmenter_about">인페인트 마스크에서 개체를 눌러 선택합니다. 마스크 편집기에서 \"탭으로 선택\"을 켜세요.</string>
     <string name="loras_title">LoRA</string>
     <string name="lora_experimental">이 모델에 LoRA를 쓰면 렌더가 눈에 띄게 느려질 수 있습니다.</string>
     <string name="loras_body">스타일이나 인물을 작은 어댑터 파일로 담아 체크포인트 위에 적용합니다. ⋮ 로 폴더에 넣고, 샘플러 노드의 LoRA 손잡이에서 고르세요.</string>
@@ -274,9 +274,9 @@
     <string name="ip_about_sdxl">SDXL Swap 모델용 IP-Adapter: 참조 그림이 렌더를 이끕니다. IP-Adapter를 켜고 변환한 것만 쓸 수 있습니다: 1.6.122 이후에 받은 Illustrious XL Swap, 또는 npuforge 1.0.12 이상에서 직접 만든 것.</string>
     <string name="run_lora_tags_unused">프롬프트의 LoRA 태그를 빼고 실행했습니다. 이 모델은 LoRA를 받지 않습니다</string>
     <string name="run_lora_tags_negative">네거티브 프롬프트의 LoRA 태그를 빼고 실행했습니다. 쓰려면 프롬프트에 넣으세요</string>
-    <string name="run_lora_partial">LoRA "%1$s"은(는) 이 모델에 일부만 맞습니다: %3$d개 텐서 중 %2$d개를 썼습니다</string>
-    <string name="run_lora_tag_missing">프롬프트의 LoRA "%1$s"이(가) 설치되어 있지 않습니다. 건너뜀</string>
-    <string name="run_lora_motion_skipped">모션 전이는 LoRA를 받지 않습니다: 프롬프트의 "%1$s"을(를) 건너뜀</string>
+    <string name="run_lora_partial">LoRA \"%1$s\"은(는) 이 모델에 일부만 맞습니다: %3$d개 텐서 중 %2$d개를 썼습니다</string>
+    <string name="run_lora_tag_missing">프롬프트의 LoRA \"%1$s\"이(가) 설치되어 있지 않습니다. 건너뜀</string>
+    <string name="run_lora_motion_skipped">모션 전이는 LoRA를 받지 않습니다: 프롬프트의 \"%1$s\"을(를) 건너뜀</string>
     <string name="run_wan_ram_warning">%2$s초 %1$s은(는) NPU에서 약 %3$s GB가 필요해, 이 휴대폰 RAM %4$s GB로는 넉넉하지 않습니다. 앱이 멈추거나 다시 시작될 수 있습니다. 480p나 더 짧은 길이가 안전합니다</string>
     <string name="run_wan_npu_warning">%2$s초 %1$s은(는) 한 번에 NPU 메모리 약 %3$s GB가 필요해 이 휴대폰 NPU의 한도를 넘습니다. 아마 실패할 것입니다. 그래도 시도합니다</string>
     <string name="run_wan_streams_anyway">이 클립은 비디오: 모델 스트리밍 설정과 상관없이 모델을 흘려 읽습니다. 이 휴대폰 NPU에 통째로 올릴 수 없기 때문입니다.</string>
@@ -312,7 +312,7 @@
     <string name="mb_kind_inpaint">인페인트</string>
     <string name="mb_kind_faces">얼굴</string>
     <string name="faces_note">사진과 영상 속 얼굴을 NPU에서 움직이는 모델입니다. 사용을 누르면 그 모델로 플로우가 열립니다.</string>
-    <string name="mb_search_hint">모델 검색, 예: \"애니메", \"인페인트", \"flux"</string>
+    <string name="mb_search_hint">모델 검색, 예: \"애니메\", \"인페인트\", \"flux\"</string>
     <string name="mb_family">계열: %1$s</string>
     <string name="mb_all_families">모든 계열</string>
     <string name="mb_section_downloading">다운로드 중</string>
@@ -435,12 +435,12 @@
     <string name="canvas_cd_delete_selected">선택한 노드 삭제</string>
     <string name="canvas_cd_clear_selection">선택 해제</string>
     <string name="canvas_cd_picture_fullscreen">그림을 전체 화면으로</string>
-    <string name="flows_cd_rename">"%1$s" 이름 바꾸기</string>
-    <string name="flows_cd_share">"%1$s" 공유</string>
-    <string name="flows_cd_delete">"%1$s" 삭제</string>
-    <string name="flows_rename_title">"%1$s" 이름 바꾸기</string>
+    <string name="flows_cd_rename">\"%1$s\" 이름 바꾸기</string>
+    <string name="flows_cd_share">\"%1$s\" 공유</string>
+    <string name="flows_cd_delete">\"%1$s\" 삭제</string>
+    <string name="flows_rename_title">\"%1$s\" 이름 바꾸기</string>
     <string name="flows_rename">이름 바꾸기</string>
-    <string name="flows_delete_title">"%1$s"을(를) 삭제할까요?</string>
+    <string name="flows_delete_title">\"%1$s\"을(를) 삭제할까요?</string>
     <string name="flows_delete_body">저장한 플로우가 사라지고 되돌릴 수 없습니다. 결과에 보관된 그림은 그것을 만든 플로우의 사본을 따로 가지고 있고, 캔버스는 건드리지 않습니다.</string>
     <string name="picture_cd_clear_clip">이 클립 비우기</string>
     <string name="picture_cd_clear_picture">이 그림 비우기</string>
@@ -636,7 +636,7 @@
     <string name="inspector_delete_node">노드 삭제</string>
     <string name="inspector_reset_title">이 노드를 초기화할까요?</string>
     <string name="inspector_reset">초기화</string>
-    <string name="inspector_reset_body">"%1$s"의 모든 조절값이 기본값으로 돌아갑니다. 연결, 캔버스에서의 위치, 노드에 있는 그림은 그대로입니다.</string>
+    <string name="inspector_reset_body">\"%1$s\"의 모든 조절값이 기본값으로 돌아갑니다. 연결, 캔버스에서의 위치, 노드에 있는 그림은 그대로입니다.</string>
     <string name="inspector_reset_defaults">기본값으로 초기화</string>
     <string name="inspector_reset_defaults_title">기본값으로 초기화할까요?</string>
     <string name="inspector_reset_defaults_body">스텝, CFG, 스케줄러를 비롯한 모든 설정이 이 모델의 기본값으로 돌아갑니다. 모델, 시드, LoRA, 크기, 칠한 마스크는 그대로입니다.</string>
@@ -713,14 +713,14 @@
     <string name="models_pick_zip">zip 고르기</string>
     <string name="settings_delete_translation_body">%1$d MB가 확보됩니다. 다시 받으려면 %2$d MB 다운로드가 필요하며, 다음에 번역할 때 요청합니다.</string>
     <string name="settings_delete_embedding_body">그 이름을 쓰는 프롬프트는 그 임베딩 없이 렌더링합니다. 오류는 나지 않고 그냥 보통 토큰으로 처리됩니다.</string>
-    <string name="flow_open_unsaved_title">"%1$s"을(를) 열까요?</string>
+    <string name="flow_open_unsaved_title">\"%1$s\"을(를) 열까요?</string>
     <string name="flow_open_unsaved_body">캔버스의 플로우에 저장하지 않은 편집이 있습니다. 이 플로우를 열면 그것이 대체되어 편집 내용이 사라집니다.</string>
     <string name="flow_open_anyway">그래도 열기</string>
     <string name="model_ready">%1$s 준비됨</string>
     <string name="model_needed_title">이 플로우에는 모델이 필요합니다</string>
     <string name="model_downloaded">다운로드했습니다.</string>
     <string name="model_downloaded_run">다운로드했습니다. 지금 플로우를 실행할까요?</string>
-    <string name="model_substitute_body">"%1$s"은(는) 이 휴대폰에 없고 다운로드도 없습니다. 다른 곳에서 가져온 것입니다. 대신 %2$s(%3$s)을(를) 받아 이 플로우에 쓸까요?</string>
+    <string name="model_substitute_body">\"%1$s\"은(는) 이 휴대폰에 없고 다운로드도 없습니다. 다른 곳에서 가져온 것입니다. 대신 %2$s(%3$s)을(를) 받아 이 플로우에 쓸까요?</string>
     <string name="model_segment_needed">%1$s이(가) 설치되어 있지 않습니다. 이 플로우의 분할 모델 노드에 필요합니다. 다운로드할까요? (%2$s)</string>
     <string name="model_not_installed">%1$s이(가) 설치되어 있지 않습니다. 다운로드할까요? (%2$s)</string>
     <string name="knob_needs_title">%1$s에는 다운로드가 필요합니다</string>
@@ -776,7 +776,7 @@
     <string name="share_failed">공유하지 못했습니다: %1$s</string>
     <string name="share_picture_missing">그 그림이 없습니다</string>
     <string name="share_flow_unreadable">그 플로우를 읽을 수 없습니다</string>
-    <string name="share_named_flow_unreadable">"%1$s"을(를) 읽을 수 없습니다</string>
+    <string name="share_named_flow_unreadable">\"%1$s\"을(를) 읽을 수 없습니다</string>
     <string name="save_count_gallery">%1$s을(를) 갤러리에 저장했습니다</string>
     <string name="save_nothing">저장할 것이 없습니다</string>
     <string name="mask_objects_not_found">이 그림에서 %1$s을(를) 찾지 못했습니다. 다시 그릴 영역을 칠하세요</string>
@@ -976,7 +976,7 @@
     <string name="log_cd_release_knob_batch">%1$s 배치 풀기</string>
     <string name="log_total_runs">= %1$d회 실행</string>
     <!-- Remaining canvas dialogs, mask controls, and progress readouts. -->
-    <string name="canvas_delete_node_title">"%1$s"을(를) 삭제할까요?</string>
+    <string name="canvas_delete_node_title">\"%1$s\"을(를) 삭제할까요?</string>
     <plurals name="canvas_delete_nodes_title">
         <item quantity="other">노드 %1$d개를 삭제할까요?</item>
     </plurals>
@@ -986,7 +986,7 @@
 연결된 선도 모두 사라지고, 되돌릴 수 없습니다.</string>
     <string name="canvas_switch_title">%1$s(으)로 전환</string>
     <string name="canvas_switch_family">%1$s은(는) %2$s이고 %3$s이(가) 아닙니다. 샘플러가 계열을 바꾸고, 모든 연결을 유지하며, %4$s으로 렌더링합니다.</string>
-    <string name="canvas_switch_prompt_on">"%1$s"의 프롬프트</string>
+    <string name="canvas_switch_prompt_on">\"%1$s\"의 프롬프트</string>
     <string name="canvas_switch_use_prompts">%1$s의 프롬프트 사용 (권장)</string>
     <string name="canvas_switch_prompt_detail">%1$s:
 %2$s</string>
@@ -1030,7 +1030,7 @@
     <string name="palette_node_vae_encode">Vae_encode</string>
     <string name="palette_node_mask">마스크</string>
     <string name="palette_node_mask_crop">Mask_crop</string>
-    <string name="palette_node_paste">Paste</string>
+    <string name="palette_node_paste">붙여넣기</string>
     <string name="palette_node_latent_blend">Latent_blend</string>
     <string name="palette_node_upscale">업스케일</string>
     <string name="palette_node_first_frame">First_frame</string>
@@ -1061,11 +1061,11 @@
     <string name="run_rendering">렌더링 중</string>
     <string name="run_nothing_masked">마스크된 곳이 없습니다. 영역을 칠한 뒤 다시 실행하세요</string>
     <string name="run_painted_picture_changed">칠한 그림이 바뀌었습니다. 다시 칠하거나 앞 단계의 변경을 되돌리세요</string>
-    <string name="run_download_tap_segmenter">노드 "%1$s": 이 마스크는 탭으로 골랐습니다. 모델, 도구에서 %2$s을(를) 다운로드하세요</string>
-    <string name="run_download_auto_segmenter">노드 "%1$s": 이 마스크는 이름으로 골랐습니다. 모델, 도구에서 %2$s을(를) 다운로드하세요</string>
+    <string name="run_download_tap_segmenter">노드 \"%1$s\": 이 마스크는 탭으로 골랐습니다. 모델, 도구에서 %2$s을(를) 다운로드하세요</string>
+    <string name="run_download_auto_segmenter">노드 \"%1$s\": 이 마스크는 이름으로 골랐습니다. 모델, 도구에서 %2$s을(를) 다운로드하세요</string>
     <string name="run_finding_tapped_objects">탭한 개체를 찾는 중</string>
     <string name="run_finding_picked_objects">고른 것을 찾는 중</string>
-    <string name="run_matte_needs_photo">노드 "%1$s": 배경을 제거하려면 사진을 연결하세요</string>
+    <string name="run_matte_needs_photo">노드 \"%1$s\": 배경을 제거하려면 사진을 연결하세요</string>
     <string name="run_matte_done">배경 제거 완료, %1$s</string>
     <string name="run_subject_not_found">피사체 마스크가 다른 그림에서 만들어졌습니다. 마스크를 열어 피사체를 다시 찾으세요</string>
     <string name="run_nothing_found_tapped">탭한 곳에서 아무것도 찾지 못했습니다. 영역을 칠한 뒤 다시 실행하세요</string>
@@ -1079,10 +1079,10 @@
     <string name="run_repainting_marked_area">표시한 영역을 다시 그리는 중</string>
     <string name="run_controlnet_picture_missing">ControlNet 그림을 더 이상 읽을 수 없습니다. 다시 고르세요</string>
     <string name="run_ip_adapter_picture_missing">IP-Adapter 그림을 더 이상 읽을 수 없습니다. 다시 고르세요</string>
-    <string name="run_skip_controlnet">ControlNet 그림 노드 "%1$s"이(가) 비어 있습니다. ControlNet 없이 렌더링합니다</string>
-    <string name="run_skip_ipadapter">IP-Adapter 그림 노드 "%1$s"이(가) 비어 있습니다. IP-Adapter 없이 렌더링합니다</string>
-    <string name="run_skip_reference">참조 그림 노드 "%1$s"이(가) 비어 있습니다. 참조 없이 렌더링합니다</string>
-    <string name="run_skip_image">그림 노드 "%1$s"이(가) 비어 있습니다. 프롬프트만으로 렌더링합니다 (텍스트→이미지)</string>
+    <string name="run_skip_controlnet">ControlNet 그림 노드 \"%1$s\"이(가) 비어 있습니다. ControlNet 없이 렌더링합니다</string>
+    <string name="run_skip_ipadapter">IP-Adapter 그림 노드 \"%1$s\"이(가) 비어 있습니다. IP-Adapter 없이 렌더링합니다</string>
+    <string name="run_skip_reference">참조 그림 노드 \"%1$s\"이(가) 비어 있습니다. 참조 없이 렌더링합니다</string>
+    <string name="run_skip_image">그림 노드 \"%1$s\"이(가) 비어 있습니다. 프롬프트만으로 렌더링합니다 (텍스트→이미지)</string>
     <string name="run_rendering_from_reference">참조로 렌더링 중</string>
     <string name="run_reimagining_with_reference">참조와 함께 그림을 다시 그리는 중</string>
     <string name="run_not_upscaled_too_large">업스케일 안 함: %1$dx%2$d은(는) 2배로도 %3$d px를 넘습니다</string>
@@ -1234,7 +1234,7 @@
     <string name="ultrafix_about">업스케일한 그림의 미세 디테일을 구도는 유지한 채 타일마다 다시 그립니다. Local Dream의 UltraFix.</string>
     <string name="ultrafix_steps">스텝: %1$d</string>
     <string name="ultrafix_denoise_steps">디노이즈 스텝: %1$d</string>
-    <string name="ultrafix_quality">"masterpiece, best quality, 4k resolution"으로 디노이즈. 끄면 그림 자체의 프롬프트.</string>
+    <string name="ultrafix_quality">\"masterpiece, best quality, 4k resolution\"으로 디노이즈. 끄면 그림 자체의 프롬프트.</string>
     <string name="ultrafix_restore">기본값으로 되돌리기</string>
     <string name="ultrafix_note">그림이 이곳의 SD 1.5나 SDXL 모델 것이면 그 모델을, 아니면 선택된 모델을 씁니다. CFG와 스케줄러는 모델 값을 씁니다. 큰 그림은 더 오래 걸리고, 모든 타일이 모든 스텝을 돕니다.</string>
     <string name="ultrafix_open">UltraFix…</string>
@@ -1309,7 +1309,7 @@
     <string name="motion_info_as_is">이미 컨트롤 영상인 경우: 다른 앱에서 만든 포즈 스켈레톤이나 깊이 맵. 그 프레임을 그대로 씁니다. 여기에 평범한 영상을 넣으면 잘 되지 않습니다.</string>
     <string name="motion_info_note">자세는 포즈 감지기와 전신 포즈가 필요합니다(모델, 도구).</string>
     <string name="driving_tab">영상</string>
-    <string name="driving_none">비디오 노드를 "control"에 연결하고 영상을 고르세요: 그 움직임을 내 사진이 합니다.</string>
+    <string name="driving_none">비디오 노드를 \"control\"에 연결하고 영상을 고르세요: 그 움직임을 내 사진이 합니다.</string>
     <string name="driving_reading">영상을 읽는 중…</string>
     <string name="driving_unreadable">이 휴대폰은 그 영상을 읽을 수 없습니다. 비디오 노드에서 다른 것을 고르세요.</string>
     <string name="driving_window">영상의 일부</string>
@@ -1402,7 +1402,7 @@
     <string name="face_edit_done">완료</string>
     <string name="face_edit_nothing_changed">아직 바뀐 것이 없습니다. 그림을 눌러 얼굴을 편집하세요.</string>
     <string name="animate_driver_title">드라이빙 영상</string>
-    <string name="animate_driver_none">비디오 노드를 "driver"에 연결하고 얼굴이 나오는 영상을 고르세요: 인물이 그 움직임대로 움직입니다.</string>
+    <string name="animate_driver_none">비디오 노드를 \"driver\"에 연결하고 얼굴이 나오는 영상을 고르세요: 인물이 그 움직임대로 움직입니다.</string>
     <string name="face_edit_group_eyes">눈</string>
     <string name="face_edit_group_mouth">입</string>
     <string name="face_edit_group_head">머리</string>
